@@ -115,3 +115,14 @@ body:before{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;
   a[href], button:enabled {cursor:url("cursor-link.svg") 16 16, pointer}
   input, textarea, [contenteditable="true"] {cursor:text}
 }
+
+.portrait #profile{object-fit:cover;object-position:50% 42%;border-radius:inherit}
+.profile-links,.socials,.socials a{display:flex;align-items:center;flex-wrap:wrap}
+.profile-links{margin-top:16px;gap:0 24px}
+.profile-links .resume{margin:0;gap:8px}
+.socials{gap:0 20px}
+.socials a{gap:8px;min-height:44px;color:#d6d9ea;font-size:.875rem}
+.socials svg{width:20px;height:20px;color:#c6adff}
+.socials a:hover,.socials a:focus-visible{color:#c6adff;text-decoration:underline;text-underline-offset:4px}
+.contact .socials{margin-bottom:32px}
+.contact .contact-form{margin-top:0}
