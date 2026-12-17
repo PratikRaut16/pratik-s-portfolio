@@ -35,16 +35,43 @@ function Section({id,title,children}){
  return <M.section id={id} initial={{opacity:0,y:32}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'0px 0px -5% 0px'}} transition={{duration:.65}}><small>{id}</small><h2>{title}</h2>{children}</M.section>
 }
 function Contact(){
- const [error,set]=useState('')
- function check(e){
- const {name,email,message}=e.target.elements
- const bad=[[name,!/\p{L}/u.test(name.value)||name.value.trim().length<2,'Enter your name using at least two characters.'],[email,!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email.value),'Enter a valid email address.'],[message,message.value.trim().length<20,'Please write at least 20 characters.']].find(x=>x[1])
- if(bad){e.preventDefault();bad[0].focus();set(bad[2])}else set('Continuing to FormSubmit…')
+ const [status,set]=useState('')
+ const [sending,busy]=useState(false)
+ const [fallback,save]=useState('')
+ async function check(e){
+  e.preventDefault()
+  if(sending)return
+  const form=e.currentTarget
+  const {name,email,message,_honey}=form.elements
+  const sender=name.value.trim(),address=email.value.trim(),body=message.value.trim()
+  const bad=[[name,!/\p{L}/u.test(sender)||sender.length<2,'Enter your name using at least two characters.'],[email,!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(address),'Enter a valid email address.'],[message,body.length<20,'Please write at least 20 characters.']].find(x=>x[1])
+  if(bad){bad[0].focus();set(bad[2]);return}
+  if(_honey.value)return
+  const data=new FormData(form)
+  data.set('name',sender)
+  data.set('email',address)
+  data.set('message',body)
+  busy(true)
+  set('Sending your message…')
+  save('')
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),30000)
+  try{
+   const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal})
+   const result=await response.json()
+   if(!response.ok || ![true,'true'].includes(result.success))throw Error(/activat|confirm your email/i.test(result.message)?'activation':'unconfirmed')
+   form.reset()
+   set('Thank you! Your message was accepted for delivery.')
+  }catch(err){
+   set(err.message==='activation'?'The contact form is awaiting email activation. Please email me directly.':'Delivery could not be confirmed. Your message is still here. Try again or email me directly.')
+   save('mailto:pratikraut862@gmail.com?subject=Portfolio%20enquiry&body='+encodeURIComponent(body+'\n\n'+sender+'\n'+address))
+  }finally{clearTimeout(timer);busy(false)}
  }
  return <Section id="contact" title={<>Let’s start <em>a conversation.</em></>}><a href="mailto:pratikraut862@gmail.com">pratikraut862@gmail.com</a><Social/>
- <form method="post" action="https://formsubmit.co/pratikraut862@gmail.com" onSubmit={check} onInput={()=>set('')}>
- <input type="hidden" name="_next" value={new URL('thank-you.html',document.baseURI).href}/><input type="hidden" name="_subject" value="New portfolio enquiry"/><input name="_honey" hidden tabIndex="-1"/>
- <label>Your name<input required name="name" autoComplete="name" maxLength="120"/></label><label>Your email<input required type="email" name="email" autoComplete="email" maxLength="254"/></label><label>Message<textarea required name="message" rows="4" minLength="20" maxLength="5000" placeholder="Tell me about your idea in 20 characters or more."/></label><button className="btn primary">Send message</button><p role="status">{error||'FormSubmit handles email delivery and spam checks.'}</p></form></Section>
+ <form method="post" action="https://formsubmit.co/ajax/pratikraut862@gmail.com" onSubmit={check} onInput={()=>{set('');save('')}}>
+ <input type="hidden" name="_template" value="table"/><input type="hidden" name="_subject" value="Pratik Raut | New portfolio enquiry"/><input name="_honey" hidden tabIndex="-1"/>
+ <fieldset disabled={sending} style={{display:"contents"}}><label>Your name<input required name="name" autoComplete="name" maxLength="120"/></label><label>Your email<input required type="email" name="email" autoComplete="email" maxLength="254"/></label><label>Message<textarea required name="message" rows="4" minLength="20" maxLength="5000" placeholder="Tell me about your idea in 20 characters or more."/></label><button type="submit" className="btn primary">{sending?'Sending…':'Send message'}</button></fieldset>
+ <p role="status">{status||'Your message goes to pratikraut862@gmail.com via FormSubmit.'} {fallback&&<a style={{textDecoration:'underline'}} href={fallback}>Open email draft ↗</a>}</p></form></Section>
 }
 const projects = [
  ['Complaint App','JavaScript · Node.js · MySQL','For my final-year diploma project, I independently built the app and API so residents could report local issues and track their complaints. The project won a competition in Wardha.','complaint_app'],
