@@ -55,9 +55,10 @@ function Contact(){
   set('Sending your message…')
   save('')
   const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),30000)
+  const notice=setTimeout(()=>set('Still waiting for confirmation. Please keep this tab open.'),12000)
+  const timer=setTimeout(()=>controller.abort(),100000)
   try{
-   const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal})
+   const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(data)),signal:controller.signal})
    const result=await response.json()
    if(!response.ok || ![true,'true'].includes(result.success))throw Error(/activat|confirm your email/i.test(result.message)?'activation':'unconfirmed')
    form.reset()
@@ -65,7 +66,7 @@ function Contact(){
   }catch(err){
    set(err.message==='activation'?'The contact form is awaiting email activation. Please email me directly.':'Delivery could not be confirmed. Your message is still here. Try again or email me directly.')
    save('mailto:pratikraut862@gmail.com?subject=Portfolio%20enquiry&body='+encodeURIComponent(body+'\n\n'+sender+'\n'+address))
-  }finally{clearTimeout(timer);busy(false)}
+  }finally{clearTimeout(notice);clearTimeout(timer);busy(false)}
  }
  return <Section id="contact" title={<>Let’s start <em>a conversation.</em></>}><a href="mailto:pratikraut862@gmail.com">pratikraut862@gmail.com</a><Social/>
  <form method="post" action="https://formsubmit.co/ajax/pratikraut862@gmail.com" onSubmit={check} onInput={()=>{set('');save('')}}>
