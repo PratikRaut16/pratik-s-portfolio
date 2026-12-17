@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {motion as M,AnimatePresence,useReducedMotion,useScroll,useTransform,MotionConfig} from 'motion/react'
 import Social from './Social'
 const focus=['Building for the web','Studying AI and data science','Exploring interface design']
-const links=['Work','About','Expertise','Education','Contact']
+const links=['Work','About','Education','Expertise','Contact']
 function Header({light,toggle}){
  const [open,set]=useState(false)
  useEffect(()=>{const close=e=>{if(e.key==='Escape')set(false)};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[])
@@ -46,19 +46,60 @@ const projects = [
  ['Product Catalog','Java · Spring Boot','A backend for managing products. Web requests pass through a service layer to a JPA repository for storage.','JAVA-/tree/main/Ecom','M16 3 29 10v13l-13 7-13-7V10z M3 10l13 7 13-7M16 17v13M10 7l13 7v5'],
  ['This portfolio','React · Motion','A responsive portfolio with scroll animations, a layered portrait and a choice of light or dark themes.','pratik-s-portfolio','M3 5h26v22H3z M3 11h26M12 16l-4 4 4 4m8-8 4 4-4 4']
 ]
-function SelectedWork(){
- const reduced=useReducedMotion()
- return <Section id="work" title={<>Selected <em>work.</em></>}>
-  <div className="projects">{projects.map(([title,stack,description,path,icon],index)=>
-   <M.a key={path} href={'https://github.com/PratikRaut16/'+path} target="_blank" rel="noopener noreferrer"
-    aria-label={'View '+title+' on GitHub'} className="project"
-    initial={reduced?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}}
-    viewport={{once:true,amount:.1}} transition={{duration:.48,delay:reduced?0:(index%2)*.1}}>
-    <div className="project-art" aria-hidden="true"><svg viewBox="0 0 32 32"><M.path d={icon} initial={reduced?false:{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:1,delay:.2}}/></svg></div>
-    <div className="project-info"><small>{stack}</small><h3>{title}</h3><p>{description}</p><strong>View on GitHub <span aria-hidden="true">↗</span></strong></div>
-   </M.a>)}</div>
-   <a className="btn all-projects" href="https://github.com/PratikRaut16?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub</a>
- </Section>
+const colors=['#ad99ff','#82bcff','#efb963','#cf98ff']
+const tags=['Shared expenses','Library API','Product service','Personal website']
+const samples=[
+ [['Dinner','₹ 900'],['Train tickets','₹ 600'],['Shared by','3 friends'],['Each pays','₹ 500']],
+ [['Author','Mary Shelley'],['Title','Frankenstein'],['Published','1818'],['Relation','One to many']],
+ [['Product','Studio headphones'],['Category','Audio'],['Price','₹ 2,490'],['Quantity','12']],
+ [['Interface','React'],['Animation','Motion'],['Hosting','GitHub Pages'],['Theme','Dark / Light']]
+]
+function Showcase(){
+ const [current,select]=useState(0)
+ useEffect(()=>{
+ const ob=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)select(Number(e.target.dataset.index))}),{rootMargin:'-42% 0px -42% 0px'})
+ document.querySelectorAll('.scene').forEach(e=>ob.observe(e))
+ return ()=>ob.disconnect()
+ },[])
+ return <div id="work"><div className="picker"><small>Selected work · Pick a project</small><div>{projects.map(([name,,,path],i)=><a href={'#project'+i} key={path} title={name} aria-label={name} style={{'--tint':colors[i]}}>{['₹','Aa','◇','PR'][i]}</a>)}</div></div>
+ <div className="gallery"><div className="rail">{projects.map(([name],i)=><a href={'#project'+i} aria-label={'Show '+name} aria-current={current===i} key={name} style={{'--tint':colors[i]}}>{['₹','Aa','◇','PR'][i]}</a>)}</div>
+ {projects.map(([name,stack,description,path,icon],i)=><div className="scene" id={'project'+i} data-index={i} key={name} style={{'--tint':colors[i]}}>
+ <M.div initial={{opacity:0,y:26}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.6}}>
+ <small>0{i+1} / 04　 ·　 {stack}</small><h2>{name}</h2><em>{tags[i]}</em><p>{description}</p>
+ <a className="btn primary" href={'https://github.com/PratikRaut16/'+path} target="_blank" rel="noreferrer">View on GitHub</a></M.div>
+ <M.div className="sample" initial={{opacity:0,scale:.88,rotate:3}} whileInView={{opacity:1,scale:1,rotate:0}} viewport={{amount:.25}} transition={{duration:.7}}>
+ <small>●　●　●　　 {name}</small><svg viewBox="0 0 32 32" aria-hidden="true"><path d={icon}/></svg>
+ {samples[i].map(([key,val])=><div key={key}>{key}<strong>{val}</strong></div>)}<small>Illustrative preview</small></M.div></div>)}</div>
+ <a className="btn all-projects" href="https://github.com/PratikRaut16?tab=repositories">All repositories on GitHub</a>
+ <div className="ticker" aria-hidden="true">{[0,1].map(i=><span key={i}>SplitSaathi ✦ <em>Authors &amp; Books</em> ✦ Product Catalog ✦ <em>Pratik Raut</em> ✦ </span>)}</div></div>
+}
+const chapters=[['The first','steps.','I completed a diploma in Computer Engineering.','⌨'],['Splitting','the bill.','With SplitSaathi, I explored how to turn shared expenses into clear balances.','₹'],['Connecting','the dots.','I explored relationships between authors and books, then built a separate product catalog.','{ }'],['What comes','next.','I’m pursuing a bachelor’s degree in Artificial Intelligence and Data Science.','✦']]
+function Story(){
+ const [n,go]=useState(0),[play,toggle]=useState(false)
+ useEffect(()=>{if(!play)return;const id=setTimeout(()=>go((n+1)%chapters.length),6000);return()=>clearTimeout(id)},[n,play])
+ const [a,b,c,d]=chapters[n]
+ return <div className="story"><small>My story　 /　 0{n+1} of 04</small>
+ <M.div className="chapter" key={n} initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} transition={{duration:.5}}><div><h2>{a} <em>{b}</em></h2><p>{c}</p></div><b aria-hidden="true">{d}</b></M.div>
+ <div className="controls"><button onClick={()=>toggle(!play)} aria-label={play?'Pause story':'Play story'}>{play?'Ⅱ':'▶'}</button>
+ {chapters.map(([title],i)=><button key={title} aria-label={'Chapter '+(i+1)} aria-pressed={i===n} onClick={()=>go(i)}><i/></button>)}
+ <button aria-label="Next chapter" onClick={()=>go((n+1)%4)}>›</button></div></div>
+}
+const groups=[['Frontend','React','Motion','CSS','JavaScript'],['Backend','Django','Express','Spring Boot','Node.js'],['Languages','Java','Python','JavaScript'],['Data & APIs','JPA','Swagger','Validation']]
+function Radar(){
+ const [index,set]=useState(0),[group,...tools]=groups[index]
+ return <Section id="expertise" title={<>The stack behind <em>my work.</em></>}><div className="radarGrid">
+ <div className="radar"><div className="beam" style={{transform:'rotate('+index*90+'deg)'}}/><strong>{group}</strong>{tools.map((label,i)=><M.span key={label+index} initial={{opacity:0}} animate={{opacity:1}} transition={{delay:i*.08}} style={{left:50+33*Math.sin(i*2*Math.PI/tools.length)+'%',top:50-33*Math.cos(i*2*Math.PI/tools.length)+'%'}}>{label}</M.span>)}</div>
+ <div>{groups.map(([title,...items],i)=><button key={title} aria-pressed={index===i} onClick={()=>set(i)} onPointerEnter={e=>{if(e.pointerType==='mouse')set(i)}}>{title}<small>{items.length} tools</small></button>)}</div></div></Section>
+}
+function Journey(){
+ const {scrollYProgress,scrollY}=useScroll(),[visible,show]=useState(false)
+ useEffect(()=>scrollY.on('change',v=>show(v>650&&v<document.documentElement.scrollHeight-innerHeight-560)),[scrollY])
+ return <><M.div className="progress" style={{scaleX:scrollYProgress}}/>
+ {visible&&<a className="dock" href="#contact">Let’s connect　 ✦　 Email Pratik</a>}
+ <Showcase/>
+ <Section id="about" title={<>Beyond <em>the code.</em></>}><div className="bio"><img src="./pratik-raut.jpg" alt="Pratik Raut at DevFest"/><div><h3>Technology gives me a way to explore ideas, solve meaningful problems and create something that matters.</h3><p>I’ve worked on group expense sharing, product catalogs and APIs for books and authors. I’m now studying artificial intelligence and data science.</p><Social/></div></div><Story/></Section>
+ <Section id="education" title={<>Continuous <em>learning.</em></>}><div className="timeline"><small>Pursuing</small><h3>Bachelor’s Degree in Artificial Intelligence and Data Science</h3><small>Completed</small><h3>Diploma in Computer Engineering</h3></div></Section>
+ <Radar/></>
 }
 function App(){
  const [light,set]=useState(localStorage.theme==='light'),reduced=useReducedMotion()
@@ -66,10 +107,7 @@ function App(){
  {!reduced&&<div className="intro" aria-hidden="true">PR</div>}
  <Header light={light} toggle={()=>{localStorage.theme=light?'dark':'light';set(!light)}}/>
  <main><Hero/>
- <SelectedWork/>
- <Section id="about" title={<>Beyond <em>the code.</em></>}><p className="lead">Technology is more than a profession to me. It is a way to explore ideas, solve meaningful problems and create something that matters.</p><p>Learn with curiosity. Build with purpose. <em>Innovate without limits.</em></p></Section>
- <Section id="expertise" title={<>From ideas to <em>impact.</em></>}>{[['Web experiences','I build responsive interfaces with React, CSS and Motion. Try changing the theme or navigating this page with your keyboard.'],['Software engineering','I start by defining the problem, then break the solution into small, reusable parts.'],['AI and data science','My current studies explore how data can inform decisions and power intelligent software.']].map(([t,d])=><details key={t}><summary>{t}</summary><p>{d}</p></details>)}</Section>
- <Section id="education" title={<>Continuous <em>learning.</em></>}><h3>Bachelor’s Degree in Artificial Intelligence and Data Science</h3><p>Pursuing</p><h3>Diploma in Computer Engineering</h3><p>Completed</p></Section>
- <Contact/><footer>© {new Date().getFullYear()} Pratik Raut <a href="#top">Back to top</a></footer></main></div>
+ <Journey/>
+ <Contact/><div className="signature" aria-hidden="true">pratik.raut</div><footer>© {new Date().getFullYear()} Pratik Raut <a href="#top">Back to top</a></footer></main></div>
 }
 createRoot(document.getElementById('root')).render(<MotionConfig reducedMotion="user"><App/></MotionConfig>)
