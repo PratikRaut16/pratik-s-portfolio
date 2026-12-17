@@ -67,6 +67,10 @@ function ComplaintPreview(){
    whileHover={reduced?undefined:{y:-8,scale:1.03,rotateY:5,transition:{duration:.32}}}/>
 }
 
+const projectIcons = [
+ <img src="./smart-governance.png" alt="" style={{width:'82%',height:'88%',objectFit:'contain'}}/>,
+ '₹','Aa','◇','PR'
+]
 function Showcase(){
  const [current,select]=useState(0)
  useEffect(()=>{
@@ -74,8 +78,8 @@ function Showcase(){
  document.querySelectorAll('.scene').forEach(e=>ob.observe(e))
  return ()=>ob.disconnect()
  },[])
- return <div id="work"><div className="picker"><small>Selected work · Pick a project</small><div>{projects.map(([name,,,path],i)=><a href={'#project'+i} key={path} title={name} aria-label={name} style={{'--tint':colors[i]}}>{['◎','₹','Aa','◇','PR'][i]}</a>)}</div></div>
- <div className="gallery"><div className="rail">{projects.map(([name],i)=><a href={'#project'+i} aria-label={'Show '+name} aria-current={current===i} key={name} style={{'--tint':colors[i]}}>{['◎','₹','Aa','◇','PR'][i]}</a>)}</div>
+ return <div id="work"><div className="picker"><small>Selected work · Pick a project</small><div>{projects.map(([name,,,path],i)=><a href={'#project'+i} key={path} title={name} aria-label={name} style={{'--tint':colors[i]}}>{projectIcons[i]}</a>)}</div></div>
+ <div className="gallery"><div className="rail">{projects.map(([name],i)=><a href={'#project'+i} aria-label={'Show '+name} aria-current={current===i} key={name} style={{'--tint':colors[i]}}>{projectIcons[i]}</a>)}</div>
  {projects.map(([name,stack,description,path,icon],i)=><div className="scene" id={'project'+i} data-index={i} key={name} style={{'--tint':colors[i]}}>
  <M.div initial={{opacity:0,y:26}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.6}}>
  <small>0{i+1} / 0{projects.length}　 ·　 {stack}</small><h2>{name}</h2><em>{tags[i]}</em><p>{description}</p>
