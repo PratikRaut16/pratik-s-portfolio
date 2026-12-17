@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {motion as M,AnimatePresence,useReducedMotion,useScroll,useTransform,MotionConfig} from 'motion/react'
 import Social from './Social'
 const focus=['Building for the web','Studying AI and data science','Exploring interface design']
-const links=['Work','About','Education','Expertise','Contact']
+const links=['Work','About','Experience','Education','Expertise','Contact']
 function Header({light,toggle}){
  const [open,set]=useState(false)
  useEffect(()=>{const close=e=>{if(e.key==='Escape')set(false)};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[])
@@ -18,6 +18,10 @@ function Hero(){
  useEffect(()=>{if(paused||reduced)return;let timer=setInterval(()=>set(n=>(n+1)%focus.length),4200);return()=>clearInterval(timer)},[paused,reduced])
  return <section className="hero">
  <div className="meta"><a href="#about"><img src="pratik-raut.jpg" alt=""/>Software developer</a><span>Technology enthusiast</span></div>
+ <svg width="0" height="0" style={{position:'absolute'}} aria-hidden="true"><defs>
+ <clipPath id="devfest" clipPathUnits="objectBoundingBox">
+ <path transform="scale(.001934236 .001466276)" d="M139 425 Q141 375 153 322 Q158 289 171 283 L213 264 L218 253 L218 238 Q211 231 210 219 Q204 216 205 203 L207 202 Q200 187 206 173 Q203 159 217 153 Q230 142 244 146 Q262 143 278 160 Q284 167 284 178 Q293 193 285 207 Q288 217 281 224 L274 239 L274 252 L281 262 L326 280 Q343 286 350 320 L365 420 L354 475 L145 475 Z"/>
+ </clipPath></defs></svg>
  <div className="name"><M.div className="portrait" style={{y:reduced?0:y}}><img src="pratik-raut.jpg" alt="Pratik Raut at DevFest"/></M.div>
  <h1 aria-label="Pratik Raut">{['Pratik','Raut'].map((word,k)=><span key={word}>{[...word].map((c,j)=><M.b key={j} initial={reduced?false:{y:'100%',opacity:0}} animate={{y:0,opacity:1}} transition={{delay:.56+(j+k*6)*.045,duration:.66,ease:[.16,1,.3,1]}}><i>{c}</i></M.b>)}</span>)}</h1></div>
  <div className="split"><div><p className="lead"><strong>Building what <em>comes next.</em></strong> I turn ideas into digital experiences through thoughtful engineering, creative problem-solving and a passion for technology.</p><Social/></div>
@@ -116,6 +120,15 @@ function Journey(){
  {visible&&<a className="dock" href="#contact">Let’s connect　 ✦　 Email Pratik</a>}
  <Showcase/>
  <Section id="about" title={<>Beyond <em>the code.</em></>}><div className="bio"><img src="./pratik-raut.jpg" alt="Pratik Raut at DevFest"/><div><h3>Technology gives me a way to explore ideas, solve meaningful problems and create something that matters.</h3><p>I’ve worked on group expense sharing, product catalogs and APIs for books and authors. I’m now studying artificial intelligence and data science.</p><Social/></div></div><Story/></Section>
+ <Section id="experience" title={<>Work <em>experience.</em></>}>
+  <div className="employer"><h3>iLoma Technology Pvt. Ltd</h3><small>On-site · India</small></div>
+  {[
+   ['Dec 2024 – Oct 2025','Software Engineering Trainee','Part-time','I built backends for websites and apps using Node.js and SQL.'],
+   ['Jun 2025 – Aug 2025','Web Development Intern','Full-time · Nagpur, Maharashtra','I worked on web development with React.js and Node.js.']
+  ].map(([dates,role,mode,detail])=><M.article key={role} className="job" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.5}}>
+   <small>{dates}</small><div><h3>{role}</h3><small>{mode}</small><p>{detail}</p></div>
+  </M.article>)}
+ </Section>
  <Section id="education" title={<>Continuous <em>learning.</em></>}><div className="timeline"><small>Pursuing</small><h3>Bachelor’s Degree in Artificial Intelligence and Data Science</h3><small>Completed</small><h3>Diploma in Computer Engineering</h3></div></Section>
  <Radar/></>
 }
