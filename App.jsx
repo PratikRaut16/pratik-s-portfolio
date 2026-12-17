@@ -41,14 +41,15 @@ function Contact(){
  <label>Your name<input required name="name" autoComplete="name" maxLength="120"/></label><label>Your email<input required type="email" name="email" autoComplete="email" maxLength="254"/></label><label>Message<textarea required name="message" rows="4" minLength="20" maxLength="5000" placeholder="Tell me about your idea in 20 characters or more."/></label><button className="btn primary">Send message</button><p role="status">{error||'FormSubmit handles email delivery and spam checks.'}</p></form></Section>
 }
 const projects = [
+ ['Complaint App','JavaScript · Node.js · MySQL','For my final-year diploma project, I independently built the app and API so residents could report local issues and track their complaints. The project won a competition in Wardha.','complaint_app'],
  ['SplitSaathi','Python · Django','Split group expenses, upload receipts and see who owes whom. Settlement suggestions help friends square up after a trip.','aadesh-s-project','M6 5h20v23l-5-3-5 3-5-3-5 3z M11 11h10m-10 5h6m-6 5h10'],
  ['Authors & Books API','Node.js · Express','An API for managing authors and their books, with request validation, database migrations and Swagger documentation.','javascript/tree/main/Authors%20and%20Books','M16 9Q10 4 3 6v19q7-2 13 2 6-4 13-2V6q-7-2-13 3v18'],
  ['Product Catalog','Java · Spring Boot','A backend for managing products. Web requests pass through a service layer to a JPA repository for storage.','JAVA-/tree/main/Ecom','M16 3 29 10v13l-13 7-13-7V10z M3 10l13 7 13-7M16 17v13M10 7l13 7v5'],
  ['This portfolio','React · Motion','A responsive portfolio with scroll animations, a layered portrait and a choice of light or dark themes.','pratik-s-portfolio','M3 5h26v22H3z M3 11h26M12 16l-4 4 4 4m8-8 4 4-4 4']
 ]
-const colors=['#ad99ff','#82bcff','#efb963','#cf98ff']
-const tags=['Shared expenses','Library API','Product service','Personal website']
-const samples=[
+const colors=['#83dcd1','#ad99ff','#82bcff','#efb963','#cf98ff']
+const tags=['Public grievance tracking','Shared expenses','Library API','Product service','Personal website']
+const samples=[null,
  [['Dinner','₹ 900'],['Train tickets','₹ 600'],['Shared by','3 friends'],['Each pays','₹ 500']],
  [['Author','Mary Shelley'],['Title','Frankenstein'],['Published','1818'],['Relation','One to many']],
  [['Product','Studio headphones'],['Category','Audio'],['Price','₹ 2,490'],['Quantity','12']],
@@ -61,17 +62,18 @@ function Showcase(){
  document.querySelectorAll('.scene').forEach(e=>ob.observe(e))
  return ()=>ob.disconnect()
  },[])
- return <div id="work"><div className="picker"><small>Selected work · Pick a project</small><div>{projects.map(([name,,,path],i)=><a href={'#project'+i} key={path} title={name} aria-label={name} style={{'--tint':colors[i]}}>{['₹','Aa','◇','PR'][i]}</a>)}</div></div>
- <div className="gallery"><div className="rail">{projects.map(([name],i)=><a href={'#project'+i} aria-label={'Show '+name} aria-current={current===i} key={name} style={{'--tint':colors[i]}}>{['₹','Aa','◇','PR'][i]}</a>)}</div>
+ return <div id="work"><div className="picker"><small>Selected work · Pick a project</small><div>{projects.map(([name,,,path],i)=><a href={'#project'+i} key={path} title={name} aria-label={name} style={{'--tint':colors[i]}}>{['◎','₹','Aa','◇','PR'][i]}</a>)}</div></div>
+ <div className="gallery"><div className="rail">{projects.map(([name],i)=><a href={'#project'+i} aria-label={'Show '+name} aria-current={current===i} key={name} style={{'--tint':colors[i]}}>{['◎','₹','Aa','◇','PR'][i]}</a>)}</div>
  {projects.map(([name,stack,description,path,icon],i)=><div className="scene" id={'project'+i} data-index={i} key={name} style={{'--tint':colors[i]}}>
  <M.div initial={{opacity:0,y:26}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.6}}>
- <small>0{i+1} / 04　 ·　 {stack}</small><h2>{name}</h2><em>{tags[i]}</em><p>{description}</p>
- <a className="btn primary" href={'https://github.com/PratikRaut16/'+path} target="_blank" rel="noreferrer">View on GitHub</a></M.div>
- <M.div className="sample" initial={{opacity:0,scale:.88,rotate:3}} whileInView={{opacity:1,scale:1,rotate:0}} viewport={{amount:.25}} transition={{duration:.7}}>
+ <small>0{i+1} / 0{projects.length}　 ·　 {stack}</small><h2>{name}</h2><em>{tags[i]}</em><p>{description}</p>
+ {i===0?<><div className="repoLinks"><a className="btn" href="https://github.com/PratikRaut16/complaint_app" target="_blank" rel="noreferrer">GitHub · App ↗</a><a className="btn" href="https://github.com/PratikRaut16/Complaint-app-api" target="_blank" rel="noreferrer">GitHub · API ↗</a></div>
+ <div className="poster">I’m a co-author of the registered project poster.<br/><a href="./poster-1.png" target="_blank" rel="noreferrer">Copyright certificate ↗</a> · <a href="./poster-2.png" target="_blank" rel="noreferrer">Page 2 ↗</a></div></>:<a className="btn primary" href={'https://github.com/PratikRaut16/'+path} target="_blank" rel="noreferrer">View on GitHub</a>}</M.div>
+ {i===0?<M.img className="complaintScreen" src="./complaint.png" alt="Complaint registration form with city, ward and issue category fields" loading="lazy" initial={{opacity:0,y:32}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.65}}/>:<M.div className="sample" initial={{opacity:0,scale:.88,rotate:3}} whileInView={{opacity:1,scale:1,rotate:0}} viewport={{amount:.25}} transition={{duration:.7}}>
  <small>●　●　●　　 {name}</small><svg viewBox="0 0 32 32" aria-hidden="true"><path d={icon}/></svg>
- {samples[i].map(([key,val])=><div key={key}>{key}<strong>{val}</strong></div>)}<small>Illustrative preview</small></M.div></div>)}</div>
+ {samples[i].map(([key,val])=><div key={key}>{key}<strong>{val}</strong></div>)}<small>Illustrative preview</small></M.div>}</div>)}</div>
  <a className="btn all-projects" href="https://github.com/PratikRaut16?tab=repositories">All repositories on GitHub</a>
- <div className="ticker" aria-hidden="true">{[0,1].map(i=><span key={i}>SplitSaathi ✦ <em>Authors &amp; Books</em> ✦ Product Catalog ✦ <em>Pratik Raut</em> ✦ </span>)}</div><div className="ticker reverse" aria-hidden="true">{[0,1].map(i=><span key={i}>React ✦ <em>Django</em> ✦ Spring Boot ✦ <em>JavaScript</em> ✦ Motion ✦ <em>Express</em> ✦ </span>)}</div></div>
+ <div className="ticker" aria-hidden="true">{[0,1].map(i=><span key={i}>Complaint App ✦ SplitSaathi ✦ <em>Authors &amp; Books</em> ✦ Product Catalog ✦ <em>Pratik Raut</em> ✦ </span>)}</div><div className="ticker reverse" aria-hidden="true">{[0,1].map(i=><span key={i}>React ✦ <em>Django</em> ✦ Spring Boot ✦ <em>JavaScript</em> ✦ Motion ✦ <em>Express</em> ✦ </span>)}</div></div>
 }
 const chapters=[['The first','steps.','I completed a diploma in Computer Engineering.','⌨'],['Splitting','the bill.','With SplitSaathi, I explored how to turn shared expenses into clear balances.','₹'],['Connecting','the dots.','I explored relationships between authors and books, then built a separate product catalog.','{ }'],['What comes','next.','I’m pursuing a bachelor’s degree in Artificial Intelligence and Data Science.','✦']]
 function Story(){

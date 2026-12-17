@@ -92,3 +92,11 @@ h1 b i{display:block;font-style:normal}
  nav a:hover,.socials a:hover{transform:translateY(-3px)}
 }
 @media(prefers-reduced-motion:reduce){.follower{display:none}.ticker{overflow:hidden}}
+
+.rail{margin-bottom:-244px;top:calc(50svh - 122px)}
+.picker a{width:min(14vw,56px);height:min(14vw,56px)}
+.complaintScreen{justify-self:center;width:min(88%,390px);border-radius:6%;box-shadow:0 24px 64px #06061045}
+.repoLinks{display:flex;flex-wrap:wrap;gap:10px}
+.repoLinks .btn{padding:0 16px;font-size:14px}
+.poster{margin-top:20px;font-size:14px;line-height:1.8}
+.poster a{text-decoration:underline;text-underline-offset:4px}
