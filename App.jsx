@@ -27,7 +27,9 @@ function Hero(){
  <div className="split"><div><p className="lead"><strong>Building what <em>comes next.</em></strong> I turn ideas into digital experiences through thoughtful engineering, creative problem-solving and a passion for technology.</p><Social/></div>
  <div className="focus"><div className="row"><small>Currently</small><div>{focus.map((text,n)=><button key={text} aria-label={text} aria-pressed={i===n} onClick={()=>{set(n);pause(true)}}><i/></button>)}{!reduced&&<button aria-label={paused?'Play rotation':'Pause rotation'} onClick={()=>pause(!paused)}>{paused?'▶':'Ⅱ'}</button>}</div></div>
  <AnimatePresence mode="wait"><M.h3 key={i} initial={{opacity:0,y:14,filter:"blur(5px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={{opacity:0,y:-14,filter:"blur(5px)"}} transition={{duration:.32}}>{focus[i]}</M.h3></AnimatePresence>
- <a className="btn primary" href="#work">Explore my work</a><a className="btn" href="#contact">Let’s connect</a></div></div></section>
+ <a className="btn primary" href="#work">Explore my work</a><a className="btn" href="#contact">Let’s connect</a>
+ <a className="btn" href="https://drive.google.com/uc?export=download&amp;id=1IhjxYZRLtfwqzZqdVU2MSv48mOSR_UVT" referrerPolicy="no-referrer">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{marginRight:9}}><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download CV</a></div></div></section>
 }
 function Section({id,title,children}){
  return <M.section id={id} initial={{opacity:0,y:32}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'0px 0px -5% 0px'}} transition={{duration:.65}}><small>{id}</small><h2>{title}</h2>{children}</M.section>
