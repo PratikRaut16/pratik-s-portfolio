@@ -19,10 +19,10 @@ function Hero(){
  return <section className="hero">
  <div className="meta"><a href="#about"><img src="pratik-raut.jpg" alt=""/>Software developer</a><span>Technology enthusiast</span></div>
  <div className="name"><M.div className="portrait" style={{y:reduced?0:y}}><img src="pratik-raut.jpg" alt="Pratik Raut at DevFest"/></M.div>
- <h1 aria-label="Pratik Raut">{['Pratik','Raut'].map((word,k)=><span key={word}>{[...word].map((c,j)=><M.b key={j} initial={reduced?false:{y:'100%',opacity:0}} animate={{y:0,opacity:1}} transition={{delay:.56+(j+k*6)*.045,duration:.66,ease:[.16,1,.3,1]}}>{c}</M.b>)}</span>)}</h1></div>
+ <h1 aria-label="Pratik Raut">{['Pratik','Raut'].map((word,k)=><span key={word}>{[...word].map((c,j)=><M.b key={j} initial={reduced?false:{y:'100%',opacity:0}} animate={{y:0,opacity:1}} transition={{delay:.56+(j+k*6)*.045,duration:.66,ease:[.16,1,.3,1]}}><i>{c}</i></M.b>)}</span>)}</h1></div>
  <div className="split"><div><p className="lead"><strong>Building what <em>comes next.</em></strong> I turn ideas into digital experiences through thoughtful engineering, creative problem-solving and a passion for technology.</p><Social/></div>
  <div className="focus"><div className="row"><small>Currently</small><div>{focus.map((text,n)=><button key={text} aria-label={text} aria-pressed={i===n} onClick={()=>{set(n);pause(true)}}><i/></button>)}{!reduced&&<button aria-label={paused?'Play rotation':'Pause rotation'} onClick={()=>pause(!paused)}>{paused?'▶':'Ⅱ'}</button>}</div></div>
- <AnimatePresence mode="wait"><M.h3 key={i} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.22}}>{focus[i]}</M.h3></AnimatePresence>
+ <AnimatePresence mode="wait"><M.h3 key={i} initial={{opacity:0,y:14,filter:"blur(5px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={{opacity:0,y:-14,filter:"blur(5px)"}} transition={{duration:.32}}>{focus[i]}</M.h3></AnimatePresence>
  <a className="btn primary" href="#work">Explore my work</a><a className="btn" href="#contact">Let’s connect</a></div></div></section>
 }
 function Section({id,title,children}){
@@ -71,7 +71,7 @@ function Showcase(){
  <small>●　●　●　　 {name}</small><svg viewBox="0 0 32 32" aria-hidden="true"><path d={icon}/></svg>
  {samples[i].map(([key,val])=><div key={key}>{key}<strong>{val}</strong></div>)}<small>Illustrative preview</small></M.div></div>)}</div>
  <a className="btn all-projects" href="https://github.com/PratikRaut16?tab=repositories">All repositories on GitHub</a>
- <div className="ticker" aria-hidden="true">{[0,1].map(i=><span key={i}>SplitSaathi ✦ <em>Authors &amp; Books</em> ✦ Product Catalog ✦ <em>Pratik Raut</em> ✦ </span>)}</div></div>
+ <div className="ticker" aria-hidden="true">{[0,1].map(i=><span key={i}>SplitSaathi ✦ <em>Authors &amp; Books</em> ✦ Product Catalog ✦ <em>Pratik Raut</em> ✦ </span>)}</div><div className="ticker reverse" aria-hidden="true">{[0,1].map(i=><span key={i}>React ✦ <em>Django</em> ✦ Spring Boot ✦ <em>JavaScript</em> ✦ Motion ✦ <em>Express</em> ✦ </span>)}</div></div>
 }
 const chapters=[['The first','steps.','I completed a diploma in Computer Engineering.','⌨'],['Splitting','the bill.','With SplitSaathi, I explored how to turn shared expenses into clear balances.','₹'],['Connecting','the dots.','I explored relationships between authors and books, then built a separate product catalog.','{ }'],['What comes','next.','I’m pursuing a bachelor’s degree in Artificial Intelligence and Data Science.','✦']]
 function Story(){
@@ -101,11 +101,47 @@ function Journey(){
  <Section id="education" title={<>Continuous <em>learning.</em></>}><div className="timeline"><small>Pursuing</small><h3>Bachelor’s Degree in Artificial Intelligence and Data Science</h3><small>Completed</small><h3>Diploma in Computer Engineering</h3></div></Section>
  <Radar/></>
 }
+function PointerEffects(){
+ const ring=React.useRef(null)
+ useEffect(()=>{
+  const query=matchMedia('(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)')
+  const el=ring.current
+  let x=0,y=0,tx=0,ty=0,frame=0,last=0,letters=[]
+  const resetLetters=()=>{letters.forEach(l=>l.style.removeProperty('--lift'));letters=[]}
+  function hide(){
+   cancelAnimationFrame(frame);frame=0;last=0;el.hidden=true;resetLetters()
+  }
+  function draw(time){
+   const ease=1-Math.exp(-Math.min(64,time-last)/72)
+   last=time;x+=(tx-x)*ease;y+=(ty-y)*ease
+   el.style.transform='translate3d('+x+'px,'+y+'px,0)'
+   frame=Math.abs(tx-x)+Math.abs(ty-y)>.15?requestAnimationFrame(draw):0
+  }
+  function track(e){
+   if(!query.matches||e.pointerType!=='mouse'||e.target.closest('input,textarea,[contenteditable=true]'))return hide()
+   tx=e.clientX;ty=e.clientY
+   if(el.hidden){el.hidden=false;x=tx;y=ty}
+   const target=e.target.closest('a,button,summary')
+   el.dataset.mode=target?.matches('.scene a,.all-projects,.picker a,.rail a')?'open':target?'hover':'idle'
+   const heading=e.target.closest('h1')
+   if(heading){
+    if(!letters.length)letters=Array.from(heading.querySelectorAll('b'))
+    const distances=letters.map(l=>{const r=l.getBoundingClientRect();return Math.abs(tx-r.left-r.width/2)})
+    letters.forEach((l,i)=>l.style.setProperty('--lift',Math.max(0,1-distances[i]/144)))
+   }else if(letters.length)resetLetters()
+   if(!frame){last=performance.now()-16;frame=requestAnimationFrame(draw)}
+  }
+  const events=[[document,'pointermove',track],[document.documentElement,'pointerleave',hide],[window,'blur',hide],[window,'scroll',hide],[query,'change',hide]]
+  events.forEach(([t,k,f])=>t.addEventListener(k,f,{passive:true}))
+  return ()=>{hide();events.forEach(([t,k,f])=>t.removeEventListener(k,f))}
+ },[])
+ return <div className="follower" ref={ring} hidden aria-hidden="true"><div>OPEN</div></div>
+}
 function App(){
  const [light,set]=useState(localStorage.theme==='light'),reduced=useReducedMotion()
  return <div id="top" className={light?'light':''}>
  {!reduced&&<div className="intro" aria-hidden="true">PR</div>}
- <Header light={light} toggle={()=>{localStorage.theme=light?'dark':'light';set(!light)}}/>
+ <PointerEffects/><Header light={light} toggle={()=>{localStorage.theme=light?'dark':'light';set(!light)}}/>
  <main><Hero/>
  <Journey/>
  <Contact/><div className="signature" aria-hidden="true">pratik.raut</div><footer>© {new Date().getFullYear()} Pratik Raut <a href="#top">Back to top</a></footer></main></div>
