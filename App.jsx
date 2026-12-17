@@ -55,6 +55,18 @@ const samples=[null,
  [['Product','Studio headphones'],['Category','Audio'],['Price','₹ 2,490'],['Quantity','12']],
  [['Interface','React'],['Animation','Motion'],['Hosting','GitHub Pages'],['Theme','Dark / Light']]
 ]
+function ComplaintPreview(){
+ const reduced=useReducedMotion()
+ return <M.img className="complaintScreen" src="./complaint.png"
+   alt="Complaint registration form with city, ward and issue category fields"
+   loading="lazy" style={{aspectRatio:'1002 / 1384',transformPerspective:1000}}
+   initial={reduced?false:{opacity:0,y:68,scale:.84,rotateY:-22,rotateZ:5}}
+   whileInView={{opacity:1,y:0,scale:1,rotateY:0,rotateZ:0}}
+   viewport={{amount:.18}}
+   transition={{duration:reduced?0:.95,ease:[.2,.8,.22,1]}}
+   whileHover={reduced?undefined:{y:-8,scale:1.03,rotateY:5,transition:{duration:.32}}}/>
+}
+
 function Showcase(){
  const [current,select]=useState(0)
  useEffect(()=>{
@@ -68,8 +80,8 @@ function Showcase(){
  <M.div initial={{opacity:0,y:26}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.6}}>
  <small>0{i+1} / 0{projects.length}　 ·　 {stack}</small><h2>{name}</h2><em>{tags[i]}</em><p>{description}</p>
  {i===0?<><div className="repoLinks"><a className="btn" href="https://github.com/PratikRaut16/complaint_app" target="_blank" rel="noreferrer">GitHub · App ↗</a><a className="btn" href="https://github.com/PratikRaut16/Complaint-app-api" target="_blank" rel="noreferrer">GitHub · API ↗</a></div>
- <div className="poster">I’m a co-author of the registered project poster.<br/><a href="./poster-1.png" target="_blank" rel="noreferrer">Copyright certificate ↗</a> · <a href="./poster-2.png" target="_blank" rel="noreferrer">Page 2 ↗</a></div></>:<a className="btn primary" href={'https://github.com/PratikRaut16/'+path} target="_blank" rel="noreferrer">View on GitHub</a>}</M.div>
- {i===0?<M.img className="complaintScreen" src="./complaint.png" alt="Complaint registration form with city, ward and issue category fields" loading="lazy" initial={{opacity:0,y:32}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.65}}/>:<M.div className="sample" initial={{opacity:0,scale:.88,rotate:3}} whileInView={{opacity:1,scale:1,rotate:0}} viewport={{amount:.25}} transition={{duration:.7}}>
+ <div className="poster">I’m a co-author of the registered project poster.<br/><a href="./complaint-certificate.pdf" target="_blank" rel="noreferrer">View copyright certificate (PDF) ↗</a></div></>:<a className="btn primary" href={'https://github.com/PratikRaut16/'+path} target="_blank" rel="noreferrer">View on GitHub</a>}</M.div>
+ {i===0?<ComplaintPreview/>:<M.div className="sample" initial={{opacity:0,scale:.88,rotate:3}} whileInView={{opacity:1,scale:1,rotate:0}} viewport={{amount:.25}} transition={{duration:.7}}>
  <small>●　●　●　　 {name}</small><svg viewBox="0 0 32 32" aria-hidden="true"><path d={icon}/></svg>
  {samples[i].map(([key,val])=><div key={key}>{key}<strong>{val}</strong></div>)}<small>Illustrative preview</small></M.div>}</div>)}</div>
  <a className="btn all-projects" href="https://github.com/PratikRaut16?tab=repositories">All repositories on GitHub</a>
