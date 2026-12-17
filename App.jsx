@@ -40,13 +40,33 @@ function Contact(){
  <input type="hidden" name="_next" value={new URL('thank-you.html',document.baseURI).href}/><input type="hidden" name="_subject" value="New portfolio enquiry"/><input name="_honey" hidden tabIndex="-1"/>
  <label>Your name<input required name="name" autoComplete="name" maxLength="120"/></label><label>Your email<input required type="email" name="email" autoComplete="email" maxLength="254"/></label><label>Message<textarea required name="message" rows="4" minLength="20" maxLength="5000" placeholder="Tell me about your idea in 20 characters or more."/></label><button className="btn primary">Send message</button><p role="status">{error||'FormSubmit handles email delivery and spam checks.'}</p></form></Section>
 }
+const projects = [
+ ['SplitSaathi','Python · Django','Split group expenses, upload receipts and see who owes whom. Settlement suggestions help friends square up after a trip.','aadesh-s-project','M6 5h20v23l-5-3-5 3-5-3-5 3z M11 11h10m-10 5h6m-6 5h10'],
+ ['Authors & Books API','Node.js · Express','An API for managing authors and their books, with request validation, database migrations and Swagger documentation.','javascript/tree/main/Authors%20and%20Books','M16 9Q10 4 3 6v19q7-2 13 2 6-4 13-2V6q-7-2-13 3v18'],
+ ['Product Catalog','Java · Spring Boot','A backend for managing products. Web requests pass through a service layer to a JPA repository for storage.','JAVA-/tree/main/Ecom','M16 3 29 10v13l-13 7-13-7V10z M3 10l13 7 13-7M16 17v13M10 7l13 7v5'],
+ ['This portfolio','React · Motion','A responsive portfolio with scroll animations, a layered portrait and a choice of light or dark themes.','pratik-s-portfolio','M3 5h26v22H3z M3 11h26M12 16l-4 4 4 4m8-8 4 4-4 4']
+]
+function SelectedWork(){
+ const reduced=useReducedMotion()
+ return <Section id="work" title={<>Selected <em>work.</em></>}>
+  <div className="projects">{projects.map(([title,stack,description,path,icon],index)=>
+   <M.a key={path} href={'https://github.com/PratikRaut16/'+path} target="_blank" rel="noopener noreferrer"
+    aria-label={'View '+title+' on GitHub'} className="project"
+    initial={reduced?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}}
+    viewport={{once:true,amount:.1}} transition={{duration:.48,delay:reduced?0:(index%2)*.1}}>
+    <div className="project-art" aria-hidden="true"><svg viewBox="0 0 32 32"><M.path d={icon} initial={reduced?false:{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:1,delay:.2}}/></svg></div>
+    <div className="project-info"><small>{stack}</small><h3>{title}</h3><p>{description}</p><strong>View on GitHub <span aria-hidden="true">↗</span></strong></div>
+   </M.a>)}</div>
+   <a className="btn all-projects" href="https://github.com/PratikRaut16?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub</a>
+ </Section>
+}
 function App(){
  const [light,set]=useState(localStorage.theme==='light'),reduced=useReducedMotion()
  return <div id="top" className={light?'light':''}>
  {!reduced&&<div className="intro" aria-hidden="true">PR</div>}
  <Header light={light} toggle={()=>{localStorage.theme=light?'dark':'light';set(!light)}}/>
  <main><Hero/>
- <Section id="work" title={<>Selected <em>work.</em></>}><article><div className="art" aria-hidden="true">PR<span>.</span></div><div><small>React · Motion · CSS</small><h3>This portfolio</h3><p>A responsive home for my work. The portrait moves with the page, the type adapts to each screen, and visitors can choose their theme.</p><a className="btn" href="https://github.com/PratikRaut16/pratik-s-portfolio">View on GitHub</a></div></article></Section>
+ <SelectedWork/>
  <Section id="about" title={<>Beyond <em>the code.</em></>}><p className="lead">Technology is more than a profession to me. It is a way to explore ideas, solve meaningful problems and create something that matters.</p><p>Learn with curiosity. Build with purpose. <em>Innovate without limits.</em></p></Section>
  <Section id="expertise" title={<>From ideas to <em>impact.</em></>}>{[['Web experiences','I build responsive interfaces with React, CSS and Motion. Try changing the theme or navigating this page with your keyboard.'],['Software engineering','I start by defining the problem, then break the solution into small, reusable parts.'],['AI and data science','My current studies explore how data can inform decisions and power intelligent software.']].map(([t,d])=><details key={t}><summary>{t}</summary><p>{d}</p></details>)}</Section>
  <Section id="education" title={<>Continuous <em>learning.</em></>}><h3>Bachelor’s Degree in Artificial Intelligence and Data Science</h3><p>Pursuing</p><h3>Diploma in Computer Engineering</h3><p>Completed</p></Section>
